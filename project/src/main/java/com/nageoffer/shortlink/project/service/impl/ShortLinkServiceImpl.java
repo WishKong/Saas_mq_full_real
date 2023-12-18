@@ -95,6 +95,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.net.HttpURLConnection;
+import java.net.URI;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -663,7 +664,8 @@ public class ShortLinkServiceImpl extends ServiceImpl<ShortLinkMapper, ShortLink
         connection.connect();
         int responseCode = connection.getResponseCode();
         if (HttpURLConnection.HTTP_OK == responseCode) {
-            Document document = Jsoup.connect(url).get();
+            URI encodedUri = new URI(targetUrl.getProtocol(), targetUrl.getHost(), targetUrl.getPath(), targetUrl.getQuery(), null);
+            Document document = Jsoup.connect(encodedUri.toString()).get();
             Element faviconLink = document.select("link[rel~=(?i)^(shortcut )?icon]").first();
             if (faviconLink != null) {
                 return faviconLink.attr("abs:href");
