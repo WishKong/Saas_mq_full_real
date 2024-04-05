@@ -24,6 +24,7 @@ import com.nageoffer.shortlink.admin.dto.req.RecycleBinRemoveReqDTO;
 import com.nageoffer.shortlink.admin.dto.req.RecycleBinSaveReqDTO;
 import com.nageoffer.shortlink.admin.remote.dto.req.ShortLinkBatchCreateReqDTO;
 import com.nageoffer.shortlink.admin.remote.dto.req.ShortLinkCreateReqDTO;
+import com.nageoffer.shortlink.admin.remote.dto.req.ShortLinkStatsAccessRecordReqDTO;
 import com.nageoffer.shortlink.admin.remote.dto.req.ShortLinkUpdateReqDTO;
 import com.nageoffer.shortlink.admin.remote.dto.resp.ShortLinkBatchCreateRespDTO;
 import com.nageoffer.shortlink.admin.remote.dto.resp.ShortLinkCreateRespDTO;
@@ -32,6 +33,7 @@ import com.nageoffer.shortlink.admin.remote.dto.resp.ShortLinkPageRespDTO;
 import com.nageoffer.shortlink.admin.remote.dto.resp.ShortLinkStatsAccessRecordRespDTO;
 import com.nageoffer.shortlink.admin.remote.dto.resp.ShortLinkStatsRespDTO;
 import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.cloud.openfeign.SpringQueryMap;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -170,21 +172,13 @@ public interface ShortLinkActualRemoteService {
     Result<ShortLinkStatsRespDTO> groupShortLinkStats(@RequestParam("gid") String gid,
                                                       @RequestParam("startDate") String startDate,
                                                       @RequestParam("endDate") String endDate);
-
     /**
      * 访问单个短链接指定时间内监控访问记录数据
-     *
-     * @param fullShortUrl 完整短链接
-     * @param gid          分组标识
-     * @param startDate    开始时间
-     * @param endDate      结束时间
+     * @param requestParam 请求参数
      * @return 短链接监控访问记录信息
      */
     @GetMapping("/api/short-link/v1/stats/access-record")
-    Result<Page<ShortLinkStatsAccessRecordRespDTO>> shortLinkStatsAccessRecord(@RequestParam("fullShortUrl") String fullShortUrl,
-                                                                               @RequestParam("gid") String gid,
-                                                                               @RequestParam("startDate") String startDate,
-                                                                               @RequestParam("endDate") String endDate);
+    Result<Page<ShortLinkStatsAccessRecordRespDTO>> shortLinkStatsAccessRecord(@SpringQueryMap ShortLinkStatsAccessRecordReqDTO requestParam);
 
     /**
      * 访问分组短链接指定时间内监控访问记录数据
