@@ -170,7 +170,7 @@ public class ShortLinkStatsSaveConsumer implements StreamListener<String, MapRec
                     .fullShortUrl(fullShortUrl)
                     .date(currentDate)
                     .build();
-            linkOsStatsMapper.shortLinkOsState(linkOsStatsDO);
+            linkOsStatsMapper.shortLinkOsStats(linkOsStatsDO);
             LinkBrowserStatsDO linkBrowserStatsDO = LinkBrowserStatsDO.builder()
                     .browser(statsRecord.getBrowser())
                     .cnt(1)
