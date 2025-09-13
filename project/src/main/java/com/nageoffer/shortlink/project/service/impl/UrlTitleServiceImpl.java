@@ -36,15 +36,24 @@ public class UrlTitleServiceImpl implements UrlTitleService {
     @SneakyThrows
     @Override
     public String getTitleByUrl(String url) {
-        URL targetUrl = new URL(url);
-        HttpURLConnection connection = (HttpURLConnection) targetUrl.openConnection();
-        connection.setRequestMethod("GET");
-        connection.connect();
-        int responseCode = connection.getResponseCode();
-        if (responseCode == HttpURLConnection.HTTP_OK) {
-            Document document = Jsoup.connect(url).get();
-            return document.title();
+        if (url == null || url.trim().isEmpty()) {
+            return "Invalid URL.";
         }
-        return "Error while fetching title.";
+
+        try {
+            Document document = Jsoup.connect(url)
+                    .userAgent("Mozilla/5.0")
+                    .timeout(5000)
+                    .get();
+            return document.title();
+        } catch (HttpStatusException e) {
+            return "HTTP Error: " + e.getStatusCode();
+        } catch (SocketTimeoutException e) {
+            return "Request timed out.";
+        } catch (MalformedURLException e) {
+            return "Malformed URL.";
+        } catch (IOException e) {
+            return "Error while fetching title: " + e.getMessage();
+        }
     }
 }
